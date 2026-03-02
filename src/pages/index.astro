@@ -1,17 +1,84 @@
 ---
 import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
 ---
 
-<html lang="en">
+<html lang="es" data-theme="night">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<meta name="description" content="aplate — diseño minimalista y moderno" />
+		<title>aplate</title>
 	</head>
-	<body>
-		<h1>Astro</h1>
+	<body class="min-h-screen bg-base-100 text-base-content">
+		<Navbar />
+
+		<main>
+			<section class="min-h-[85vh] flex flex-col items-center justify-center px-6">
+				<h1 class="text-5xl md:text-7xl font-extralight tracking-tight text-center mb-6">
+					Bienvenido a
+					<span class="block mt-2 font-normal">aplate</span>
+				</h1>
+				<p class="text-base-content/60 text-lg md:text-xl max-w-xl text-center font-light mb-12">
+					Diseño minimalista. Experiencias memorables.
+				</p>
+				<div class="flex gap-4">
+					<a href="#projects" class="btn btn-primary">Ver proyectos</a>
+					<a href="#contact" class="btn btn-ghost border border-base-content/20">Contactar</a>
+				</div>
+			</section>
+
+			<section id="about" class="py-24 px-6 border-t border-base-content/10">
+				<div class="max-w-3xl mx-auto text-center">
+					<h2 class="text-2xl md:text-3xl font-light mb-6">Sobre mí</h2>
+					<p class="text-base-content/70 leading-relaxed font-light">
+						Creando interfaces limpias y funcionales. Cada detalle cuenta.
+					</p>
+				</div>
+			</section>
+
+			<section id="projects" class="py-24 px-6 border-t border-base-content/10">
+				<div class="max-w-4xl mx-auto">
+					<h2 class="text-2xl md:text-3xl font-light mb-16 text-center">Proyectos</h2>
+					<div class="grid md:grid-cols-2 gap-6">
+						<article class="card bg-base-200/50 border border-base-content/10 hover:border-base-content/20 transition-colors">
+							<div class="card-body">
+								<h3 class="card-title font-normal">Proyecto uno</h3>
+								<p class="text-base-content/60 text-sm font-light">Descripción breve del proyecto.</p>
+								<div class="card-actions justify-end mt-4">
+									<a href="#" class="btn btn-ghost btn-sm">Ver más</a>
+								</div>
+							</div>
+						</article>
+						<article class="card bg-base-200/50 border border-base-content/10 hover:border-base-content/20 transition-colors">
+							<div class="card-body">
+								<h3 class="card-title font-normal">Proyecto dos</h3>
+								<p class="text-base-content/60 text-sm font-light">Descripción breve del proyecto.</p>
+								<div class="card-actions justify-end mt-4">
+									<a href="#" class="btn btn-ghost btn-sm">Ver más</a>
+								</div>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<section id="contact" class="py-24 px-6 border-t border-base-content/10">
+				<div class="max-w-xl mx-auto text-center">
+					<h2 class="text-2xl md:text-3xl font-light mb-6">Contacto</h2>
+					<p class="text-base-content/70 mb-8 font-light">
+						¿Tienes un proyecto en mente? Hablemos.
+					</p>
+					<a href="mailto:hola@aplate.dev" class="btn btn-primary">hola@aplate.dev</a>
+				</div>
+			</section>
+		</main>
+
+		<footer class="py-8 px-6 border-t border-base-content/10 text-center">
+			<p class="text-base-content/50 text-sm font-light">© {new Date().getFullYear()} aplate</p>
+		</footer>
 	</body>
 </html>
